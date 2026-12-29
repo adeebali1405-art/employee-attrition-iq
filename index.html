@@ -1,0 +1,1762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Employee Attrition Prediction and HR Analytics Dashboard">
+    <title>AttritionIQ | Workforce Intelligence BY M.Adeeeb Ali Full Stack Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================
+   ATTRITION IQ — RESPONSIVE DESIGN SYSTEM
+========================================= */
+
+:root {
+    --background: #080d1a;
+    --surface: #111a2d;
+    --surface-light: #19243a;
+    --primary: #8274ff;
+    --secondary: #36c9bd;
+    --text: #f3f5ff;
+    --muted: #929db5;
+    --border: #253149;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px;
+
+    background: #0d1425;
+    border-right: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+    background: linear-gradient(135deg, #927cff, #5d4be7);
+
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand small {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.nav-label {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+nav {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--muted);
+
+    padding: 14px;
+
+    border-radius: 10px;
+    transition: .25s;
+}
+
+nav a:hover,
+nav a.active {
+    background: #222c4b;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.avatar {
+    background: #34316c;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.profile strong,
+.profile small {
+    display: block;
+    font-size: 12px;
+}
+
+.profile small {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+
+    min-width: 0;
+
+    padding: 35px 45px;
+}
+
+.topbar,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.topbar {
+    margin-bottom: 45px;
+}
+
+.topbar h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin: 12px 0;
+}
+
+.topbar p,
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.primary-btn {
+    border: 0;
+
+    background: linear-gradient(135deg, #8977ff, #6555e8);
+
+    color: white;
+    padding: 12px 18px;
+
+    border-radius: 9px;
+    font-weight: 600;
+
+    transition: .25s;
+    white-space: nowrap;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #7565ff40;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.section-heading {
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.live-status {
+    color: var(--secondary);
+    font-size: 11px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Responsive KPI Cards */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 17px;
+}
+
+.stat-card,
+.chart-card {
+    min-width: 0;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    padding: 22px;
+
+    border-radius: 15px;
+    transition: .25s;
+}
+
+.stat-card:hover,
+.chart-card:hover {
+    border-color: #6256a5;
+    transform: translateY(-3px);
+}
+
+.stat-card span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-size: clamp(22px, 2.5vw, 30px);
+    margin: 18px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    color: var(--secondary);
+    font-size: 11px;
+}
+
+/* =========================================
+   ANALYTICS & CHARTS
+========================================= */
+
+.analytics-section,
+.employees-section,
+.assistant-section {
+    margin-top: 55px;
+}
+
+.charts-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.chart-card {
+    min-height: 340px;
+}
+
+.chart-card h3 {
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.chart-card canvas {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    max-height: 280px;
+}
+
+/* =========================================
+   EMPLOYEE FILTERS
+========================================= */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.filters input,
+.filters select,
+.chat-input input {
+    min-width: 0;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    color: white;
+
+    border-radius: 9px;
+    padding: 13px;
+
+    outline: none;
+}
+
+.filters input {
+    flex: 1;
+}
+
+.filters select {
+    min-width: 170px;
+}
+
+.filters input:focus,
+.filters select:focus,
+.chat-input input:focus {
+    border-color: var(--primary);
+}
+
+.filters select option {
+    background: var(--surface);
+    color: white;
+}
+
+/* =========================================
+   EMPLOYEE TABLE
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+
+    min-width: 800px;
+
+    background: var(--surface);
+}
+
+th,
+td {
+    padding: 17px 14px;
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 11px;
+}
+
+th {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .8px;
+}
+
+td {
+    color: #dce2f2;
+}
+
+.risk {
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.High {
+    background: #4b222f;
+    color: #ff8097;
+}
+
+.Medium {
+    background: #493b20;
+    color: #f7c76a;
+}
+
+.Low {
+    background: #163d38;
+    color: #65dfba;
+}
+
+.action-btn {
+    border: 0;
+    background: transparent;
+    color: #a99cff;
+    margin-right: 8px;
+    font-size: 11px;
+}
+
+/* =========================================
+   HR ASSISTANT
+========================================= */
+
+.chat-box {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+    padding: 20px;
+
+    width: 100%;
+}
+
+.chat-messages {
+    min-height: 150px;
+    max-height: 300px;
+
+    overflow-y: auto;
+}
+
+.bot-message,
+.user-message {
+    padding: 13px;
+
+    border-radius: 10px;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: var(--surface-light);
+}
+
+.user-message {
+    background: #37306c;
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.chat-input input {
+    flex: 1;
+    width: 100%;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 11px;
+
+    margin-top: 65px;
+    padding-bottom: 15px;
+}
+
+/* =========================================
+   LARGE TABLETS / SMALL LAPTOPS
+   1100px
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card {
+        min-height: 320px;
+    }
+
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   768px
+========================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 200px;
+        padding: 22px 12px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+
+        padding: 25px 18px;
+    }
+
+    .brand {
+        margin-bottom: 40px;
+    }
+
+    .topbar h1 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .filters input {
+        flex-basis: 100%;
+    }
+
+    .filters select {
+        flex: 1;
+        min-width: 0;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   600px
+========================================= */
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 15px;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Bottom Navigation */
+
+    .sidebar {
+        position: fixed;
+
+        top: auto;
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        height: auto;
+
+        padding: 8px 5px;
+
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        background: #10182b;
+
+        border-top: 1px solid var(--border);
+        border-right: none;
+
+        box-shadow: 0 -5px 25px #00000035;
+    }
+
+    .brand,
+    .nav-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    nav {
+        width: 100%;
+
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        gap: 3px;
+        margin: 0;
+    }
+
+    nav a,
+    nav a:not(.active) {
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+
+        padding: 12px 2px;
+
+        font-size: 10px;
+
+        border-radius: 8px;
+
+        white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a.active {
+        background: #222c4b;
+        color: white;
+    }
+
+    /* Main Layout */
+
+    .main-content {
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 22px 15px 100px;
+    }
+
+    /* Header */
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 17px;
+        margin-bottom: 35px;
+    }
+
+    .topbar h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .topbar p {
+        font-size: 12px;
+    }
+
+    .topbar .primary-btn {
+        width: 100%;
+    }
+
+    /* Section Headings */
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    /* KPI Cards */
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+
+    .stat-card span {
+        font-size: 10px;
+        line-height: 1.5;
+        display: block;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+        margin: 14px 0 8px;
+    }
+
+    .stat-card small {
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    /* Analytics */
+
+    .analytics-section,
+    .employees-section,
+    .assistant-section {
+        margin-top: 40px;
+    }
+
+    .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .chart-card {
+        padding: 15px;
+
+        min-height: 280px;
+
+        border-radius: 12px;
+    }
+
+    .chart-card h3 {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .chart-card canvas {
+        max-height: 230px;
+    }
+
+    /* Employee Directory */
+
+    .employees-section .section-heading .primary-btn {
+        width: 100%;
+    }
+
+    .filters {
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+        min-width: 0;
+        flex: auto;
+    }
+
+    .table-wrapper {
+        border-radius: 10px;
+    }
+
+    table {
+        min-width: 750px;
+    }
+
+    th,
+    td {
+        padding: 14px 12px;
+    }
+
+    /* Chatbot */
+
+    .chat-box {
+        padding: 13px;
+    }
+
+    .chat-messages {
+        min-height: 140px;
+    }
+
+    .bot-message,
+    .user-message {
+        max-width: 95%;
+        font-size: 12px;
+    }
+
+    .chat-input {
+        gap: 7px;
+    }
+
+    .chat-input input {
+        width: 0;
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+
+    .chat-input .primary-btn {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    footer {
+        font-size: 10px;
+        line-height: 1.7;
+        margin-top: 40px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+   380px
+========================================= */
+
+@media (max-width: 380px) {
+
+    .main-content {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 13px 9px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .stat-card span {
+        font-size: 9px;
+    }
+
+    nav a,
+    nav a:not(.active) {
+        font-size: 9px;
+        padding: 11px 1px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+}
+
+/* =========================================
+   EXTRA SMALL SCREENS
+   320px
+========================================= */
+
+@media (max-width: 320px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .chat-input {
+        flex-wrap: wrap;
+    }
+
+    .chat-input input {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .chat-input .primary-btn {
+        width: 100%;
+    }
+
+}
+
+</style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">A</div>
+            <div>
+                <h2>AttritionIQ</h2>
+                <small>WORKFORCE INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#employees">♙ Employees</a>
+            <a href="#analytics">◫ Analytics</a>
+            <a href="#assistant">✧ HR Assistant</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">HR</div>
+                <div>
+                    <strong>HR Manager</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">WORKFORCE OVERVIEW </span>
+                <h1>Employee Intelligence</h1>
+                <p>Monitor workforce trends and understand retention patterns.</p>
+            </div>
+
+            <button class="primary-btn" onclick="exportCSV()">
+                ↓ Export Report
+            </button>
+        </header>
+
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Your organization's workforce performance.</p>
+                </div>
+                <span class="live-status">● DEMO DATA</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Total Employees</span>
+                    <h2 id="totalEmployees">0</h2>
+                    <small>Registered workforce</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Active Employees</span>
+                    <h2 id="activeEmployees">0</h2>
+                    <small>Currently employed</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>High Risk Employees</span>
+                    <h2 id="highRisk">0</h2>
+                    <small>Require further review</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Attrition Rate</span>
+                    <h2 id="attritionRate">0%</h2>
+                    <small>Historical demo records</small>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="analytics" class="analytics-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Workforce Analytics</h2>
+                    <p>Visual insights into employee retention.</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <article class="chart-card">
+                    <h3>Employee Risk Distribution</h3>
+                    <canvas id="riskChart"></canvas>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Department Workforce</h3>
+                    <canvas id="departmentChart"></canvas>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="employees" class="employees-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Employee Directory</h2>
+                    <p>Manage and evaluate employee information.</p>
+                </div>
+
+                <button class="primary-btn" onclick="addEmployee()">
+                    + Add Employee
+                </button>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search employee..."
+                >
+
+                <select id="departmentFilter">
+                    <option value="all">All Departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Finance">Finance</option>
+                    <option value="HR">HR</option>
+                </select>
+
+                <select id="riskFilter">
+                    <option value="all">All Risk Levels</option>
+                    <option value="High">High Risk</option>
+                    <option value="Medium">Medium Risk</option>
+                    <option value="Low">Low Risk</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>EMPLOYEE</th>
+                            <th>DEPARTMENT</th>
+                            <th>TENURE</th>
+                            <th>SATISFACTION</th>
+                            <th>OVERTIME</th>
+                            <th>RISK LEVEL</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section id="assistant" class="assistant-section">
+            <div class="section-heading">
+                <div>
+                    <h2>HR Intelligence Assistant</h2>
+                    <p>Ask questions about the demo workforce data.</p>
+                </div>
+            </div>
+
+            <div class="chat-box">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="bot-message">
+                        Hello! I am your HR Intelligence Assistant.
+                        Ask me about employee risk, departments or workforce statistics.
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Ask an HR analytics question..."
+                    >
+                    <button class="primary-btn" onclick="sendMessage()">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            AttritionIQ © 2026 | Workforce Intelligence Platform BY M.Adeeeb Ali Full Stack Developer
+        </footer>
+
+    </main>
+</div>
+
+<script>
+
+"use strict";
+
+// ========================================
+// 1. EMPLOYEE DATABASE (DEMO DATA)
+// ========================================
+
+let employees = [
+    { id: 101, name: "Ali Khan", department: "Engineering", tenure: 2, satisfaction: 2, overtime: true, left: false },
+    { id: 102, name: "Ahmed Raza", department: "Sales", tenure: 5, satisfaction: 4, overtime: false, left: false },
+    { id: 103, name: "Sara Ahmed", department: "Marketing", tenure: 1, satisfaction: 1, overtime: true, left: false },
+    { id: 104, name: "Usman Malik", department: "Finance", tenure: 7, satisfaction: 5, overtime: false, left: false },
+    { id: 105, name: "Hassan Ali", department: "Engineering", tenure: 1, satisfaction: 2, overtime: true, left: false },
+    { id: 106, name: "Ayesha Noor", department: "HR", tenure: 4, satisfaction: 4, overtime: false, left: false },
+    { id: 107, name: "Bilal Shah", department: "Sales", tenure: 2, satisfaction: 1, overtime: true, left: true },
+    { id: 108, name: "Zain Abbas", department: "Engineering", tenure: 6, satisfaction: 5, overtime: false, left: false },
+    { id: 109, name: "Fatima Khan", department: "Marketing", tenure: 3, satisfaction: 2, overtime: true, left: false },
+    { id: 110, name: "Hamza Ahmed", department: "Finance", tenure: 2, satisfaction: 3, overtime: false, left: false },
+    { id: 111, name: "Mariam Ali", department: "HR", tenure: 1, satisfaction: 2, overtime: true, left: false },
+    { id: 112, name: "Danish Raza", department: "Sales", tenure: 8, satisfaction: 5, overtime: false, left: true }
+];
+
+
+// ========================================
+// 2. ATTRITION RISK DEMONSTRATION MODEL
+// ========================================
+
+function predictRisk(employee) {
+
+    let score = 0;
+
+    if (employee.satisfaction <= 2) {
+        score += 40;
+    }
+
+    if (employee.overtime) {
+        score += 25;
+    }
+
+    if (employee.tenure <= 1) {
+        score += 20;
+    }
+
+    if (employee.tenure >= 5) {
+        score -= 10;
+    }
+
+    score = Math.max(0, Math.min(score, 100));
+
+    let level;
+
+    if (score >= 60) {
+        level = "High";
+    } else if (score >= 30) {
+        level = "Medium";
+    } else {
+        level = "Low";
+    }
+
+    return { score, level };
+}
+
+
+// ========================================
+// 3. DASHBOARD STATISTICS
+// ========================================
+
+function updateDashboard() {
+
+    const total = employees.length;
+
+    const active = employees.filter(emp => !emp.left).length;
+
+    const highRisk = employees.filter(emp =>
+        !emp.left && predictRisk(emp).level === "High"
+    ).length;
+
+    const formerEmployees = employees.filter(emp => emp.left).length;
+
+    const attrition = total
+        ? (formerEmployees / total) * 100
+        : 0;
+
+    document.getElementById("totalEmployees").textContent = total;
+
+    document.getElementById("activeEmployees").textContent = active;
+
+    document.getElementById("highRisk").textContent = highRisk;
+
+    document.getElementById("attritionRate").textContent =
+        attrition.toFixed(1) + "%";
+
+    updateCharts();
+}
+
+
+// ========================================
+// 4. EMPLOYEE TABLE RENDERING
+// ========================================
+
+function renderEmployees() {
+
+    const table = document.getElementById("employeeTable");
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const department = document.getElementById("departmentFilter").value;
+
+    const risk = document.getElementById("riskFilter").value;
+
+    const filtered = employees.filter(emp => {
+
+        const prediction = predictRisk(emp);
+
+        return emp.name.toLowerCase().includes(search) &&
+            (department === "all" || emp.department === department) &&
+            (risk === "all" || prediction.level === risk);
+
+    });
+
+    table.innerHTML = filtered.map(emp => {
+
+        const prediction = predictRisk(emp);
+
+        return `
+            <tr>
+                <td><strong>${escapeHTML(emp.name)}</strong></td>
+
+                <td>${escapeHTML(emp.department)}</td>
+
+                <td>${emp.tenure} Years</td>
+
+                <td>${emp.satisfaction}/5</td>
+
+                <td>${emp.overtime ? "Yes" : "No"}</td>
+
+                <td>
+                    <span class="risk ${prediction.level}">
+                        ${prediction.level} (${prediction.score})
+                    </span>
+                </td>
+
+                <td>
+                    <button class="action-btn"
+                        onclick="editEmployee(${emp.id})">
+                        Edit
+                    </button>
+
+                    <button class="action-btn"
+                        onclick="deleteEmployee(${emp.id})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+
+// ========================================
+// 5. ADD EMPLOYEE
+// ========================================
+
+function addEmployee() {
+
+    const name = prompt("Enter employee name:");
+
+    if (!name || !name.trim()) return;
+
+    const department = prompt(
+        "Department: Engineering, Sales, Marketing, Finance or HR"
+    );
+
+    const allowedDepartments = [
+        "Engineering", "Sales", "Marketing", "Finance", "HR"
+    ];
+
+    if (!allowedDepartments.includes(department)) {
+        alert("Please enter a valid department.");
+        return;
+    }
+
+    const tenure = Number(prompt("Years of experience:"));
+
+    if (!Number.isInteger(tenure) || tenure < 0 || tenure > 60) {
+        alert("Enter a valid number of years.");
+        return;
+    }
+
+    const satisfaction = Number(prompt("Job satisfaction (1-5):"));
+
+    if (!Number.isInteger(satisfaction) ||
+        satisfaction < 1 || satisfaction > 5) {
+        alert("Satisfaction must be between 1 and 5.");
+        return;
+    }
+
+    const overtime = confirm("Does this employee work overtime?");
+
+    employees.push({
+        id: Date.now(),
+        name: name.trim(),
+        department,
+        tenure,
+        satisfaction,
+        overtime,
+        left: false
+    });
+
+    refreshApp();
+
+}
+
+
+// ========================================
+// 6. EDIT EMPLOYEE
+// ========================================
+
+function editEmployee(id) {
+
+    const employee = employees.find(emp => emp.id === id);
+
+    if (!employee) return;
+
+    const name = prompt("Update name:", employee.name);
+
+    if (!name || !name.trim()) return;
+
+    const satisfaction = Number(prompt(
+        "Update satisfaction (1-5):",
+        employee.satisfaction
+    ));
+
+    if (!Number.isInteger(satisfaction) ||
+        satisfaction < 1 || satisfaction > 5) {
+        alert("Invalid satisfaction value.");
+        return;
+    }
+
+    employee.name = name.trim();
+    employee.satisfaction = satisfaction;
+
+    refreshApp();
+
+}
+
+
+// ========================================
+// 7. DELETE EMPLOYEE
+// ========================================
+
+function deleteEmployee(id) {
+
+    const confirmed = confirm("Delete this employee record?");
+
+    if (!confirmed) return;
+
+    employees = employees.filter(emp => emp.id !== id);
+
+    refreshApp();
+
+}
+
+
+// ========================================
+// 8. CHARTS
+// ========================================
+
+let riskChart;
+let departmentChart;
+
+function updateCharts() {
+
+    const active = employees.filter(emp => !emp.left);
+
+    const riskCounts = {
+        Low: 0,
+        Medium: 0,
+        High: 0
+    };
+
+    active.forEach(emp => {
+        riskCounts[predictRisk(emp).level]++;
+    });
+
+    const departments = {};
+
+    active.forEach(emp => {
+
+        departments[emp.department] =
+            (departments[emp.department] || 0) + 1;
+
+    });
+
+    if (riskChart) riskChart.destroy();
+
+    if (departmentChart) departmentChart.destroy();
+
+    riskChart = new Chart(
+        document.getElementById("riskChart"),
+        {
+            type: "doughnut",
+
+            data: {
+                labels: ["Low Risk", "Medium Risk", "High Risk"],
+
+                datasets: [{
+                    data: [
+                        riskCounts.Low,
+                        riskCounts.Medium,
+                        riskCounts.High
+                    ],
+
+                    backgroundColor: [
+                        "#36c9bd",
+                        "#eeb85b",
+                        "#fa6682"
+                    ],
+
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#dce2f2"
+                        }
+                    }
+                }
+            }
+        }
+    );
+
+    departmentChart = new Chart(
+        document.getElementById("departmentChart"),
+        {
+            type: "bar",
+
+            data: {
+                labels: Object.keys(departments),
+
+                datasets: [{
+                    label: "Employees",
+
+                    data: Object.values(departments),
+
+                    backgroundColor: "#8274ff",
+
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                scales: {
+                    x: {
+                        ticks: { color: "#929db5" },
+                        grid: { display: false }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#929db5",
+                            precision: 0
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        }
+    );
+
+}
+
+
+// ========================================
+// 9. CSV EXPORT
+// ========================================
+
+function exportCSV() {
+
+    const headers = [
+        "ID",
+        "Name",
+        "Department",
+        "Tenure",
+        "Satisfaction",
+        "Overtime",
+        "Risk",
+        "Risk Score",
+        "Employment Status"
+    ];
+
+    const rows = employees.map(emp => {
+
+        const prediction = predictRisk(emp);
+
+        return [
+            emp.id,
+            emp.name,
+            emp.department,
+            emp.tenure,
+            emp.satisfaction,
+            emp.overtime ? "Yes" : "No",
+            prediction.level,
+            prediction.score,
+            emp.left ? "Former" : "Active"
+        ];
+
+    });
+
+    const csv = [headers, ...rows]
+        .map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        )
+        .join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "employee-attrition-report.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+// ========================================
+// 10. HR ASSISTANT
+// ========================================
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    addChatMessage(message, "user");
+
+    input.value = "";
+
+    const question = message.toLowerCase();
+
+    const active = employees.filter(emp => !emp.left);
+
+    const high = active.filter(emp =>
+        predictRisk(emp).level === "High"
+    ).length;
+
+    const medium = active.filter(emp =>
+        predictRisk(emp).level === "Medium"
+    ).length;
+
+    let response;
+
+    if (question.includes("total")) {
+
+        response = `Total registered employees: ${employees.length}.`;
+
+    } else if (question.includes("high risk")) {
+
+        response = `There are ${high} active employees classified as high risk in this demo dataset.`;
+
+    } else if (question.includes("medium risk")) {
+
+        response = `There are ${medium} active employees classified as medium risk.`;
+
+    } else if (question.includes("department")) {
+
+        const counts = active.reduce((result, emp) => {
+
+            result[emp.department] =
+                (result[emp.department] || 0) + 1;
+
+            return result;
+
+        }, {});
+
+        response = "Department statistics: " +
+            Object.entries(counts)
+                .map(([name, count]) => `${name}: ${count}`)
+                .join(", ");
+
+    } else if (question.includes("overtime")) {
+
+        const count = active.filter(emp => emp.overtime).length;
+
+        response = `${count} active employees have overtime marked in this demo dataset.`;
+
+    } else if (question.includes("risk")) {
+
+        response = `Current active employee risk distribution: ${high} high risk, ${medium} medium risk.`;
+
+    } else {
+
+        response = "Try asking: What is the total employee count? How many employees are high risk? Show department statistics.";
+
+    }
+
+    setTimeout(() => {
+        addChatMessage(response, "bot");
+    }, 400);
+
+}
+
+function addChatMessage(message, type) {
+
+    const container = document.getElementById("chatMessages");
+
+    const element = document.createElement("div");
+
+    element.className =
+        type === "user" ? "user-message" : "bot-message";
+
+    element.textContent = message;
+
+    container.appendChild(element);
+
+    container.scrollTop = container.scrollHeight;
+
+}
+
+
+// ========================================
+// 11. INPUT SECURITY
+// ========================================
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+}
+
+
+// ========================================
+// 12. APPLICATION REFRESH
+// ========================================
+
+function refreshApp() {
+
+    updateDashboard();
+
+    renderEmployees();
+
+}
+
+
+// ========================================
+// 13. EVENT LISTENERS
+// ========================================
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderEmployees);
+
+document.getElementById("departmentFilter")
+    .addEventListener("change", renderEmployees);
+
+document.getElementById("riskFilter")
+    .addEventListener("change", renderEmployees);
+
+document.getElementById("chatInput")
+    .addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+
+    });
+
+
+// ========================================
+// 14. INITIALIZE APPLICATION
+// ========================================
+
+refreshApp();
+
+</script>
+</body>
+</html>
